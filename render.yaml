@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: festival-entry-pass
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/festival
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: GUARD_PASSWORD
+        sync: false

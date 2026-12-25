@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#4338ca">
+  <title>Guard Gate — Festival Entry Pass</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Login screen -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="card login-card">
+      <div class="login-logo">🛡️</div>
+      <h1>Guard Login</h1>
+      <p class="sub">Gate — ticket ka QR scan karke entry dein</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" autocomplete="username" autocapitalize="none" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn block" type="submit" id="loginBtn">Login karein</button>
+        <div id="loginError" class="alert error"></div>
+      </form>
+      <div class="login-foot"><a href="/">← Home</a></div>
+    </div>
+  </div>
+
+  <!-- Guard app -->
+  <div id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <div class="brand-title">Guard Gate</div>
+          <div class="brand-sub" id="guardSub">Ticket ka QR scan karein</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span id="netPill" class="pill"><span class="dot"></span><span id="netText">Online</span></span>
+        <button id="logoutBtn" class="btn ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="wrap" style="max-width: 560px;">
+      <section class="card scanner-card">
+        <!-- Camera view -->
+        <div id="videoShell" class="video-shell">
+          <video id="video" playsinline muted></video>
+          <div class="scan-frame"><span class="scan-line"></span></div>
+          <div class="cam-status" id="camStatus">Camera shuru ho raha hai…</div>
+        </div>
+
+        <div id="camError" class="alert error cam-error"></div>
+
+        <!-- Result -->
+        <div id="resultPanel" class="result-panel hidden">
+          <div class="result-icon" id="resIcon">✅</div>
+          <h3 id="resTitle">ENTRY ALLOWED</h3>
+          <div class="result-details" id="resDetails"></div>
+          <button class="btn" id="nextBtn" type="button">📷 Agla Scan karein</button>
+          <div class="mode-note" id="resMode"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/sha256.js"></script>
+  <script src="/vendor/jsQR.js"></script>
+  <script src="/js/guard.js"></script>
+</body>
+</html>

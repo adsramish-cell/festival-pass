@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4338ca">
+  <title>Counter QR Poster — Festival Entry Pass</title>
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="poster-page">
+  <div class="poster-toolbar no-print">
+    <a class="btn outline small" href="/admin">← Admin panel</a>
+    <button class="btn small" id="printBtn" type="button">🖨️ Print karein / Save as PDF</button>
+  </div>
+
+  <div class="poster">
+    <div class="badge-top">FESTIVAL ENTRY PASS</div>
+    <h1 id="pName">Festival</h1>
+    <p class="fest-meta" id="pMeta"></p>
+    <p class="fest-addr" id="pAddr"></p>
+
+    <div class="qr-wrap">
+      <img id="pQr" alt="Ticket pickup QR" width="257" height="257">
+    </div>
+
+    <h2>Ticket lene ke liye QR scan karein</h2>
+    <ol>
+      <li>Phone ke camera se upar wala QR scan karein</li>
+      <li>Apna mobile number daalein</li>
+      <li>Apni ticket PDF download karein</li>
+    </ol>
+
+    <div class="poster-url" id="pUrl"></div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/poster.js"></script>
+</body>
+</html>

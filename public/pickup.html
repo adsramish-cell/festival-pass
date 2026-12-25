@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4338ca">
+  <title>Ticket Pickup — Festival Entry Pass</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="wrap narrow" style="padding-top:22px;">
+    <header class="hero">
+      <div class="kicker">Festival Entry Pass</div>
+      <h1 id="heroName">Apni Ticket Lene Aaye Hain?</h1>
+      <p class="addr" id="heroAddr">Counter par chipke QR ko scan karke yahan aaye hain. Neeche apna mobile number daalein.</p>
+      <div class="meta" id="heroChips"></div>
+    </header>
+
+    <section class="card">
+      <h2><span class="emoji">🎫</span>Apni ticket download karein</h2>
+      <p class="sub">Wahi mobile number daalein jo counter par bataya tha.</p>
+      <form id="pickupForm">
+        <div class="field">
+          <label for="mobile">Mobile number (10 digit)</label>
+          <input id="mobile" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="9876543210" required>
+        </div>
+        <button class="btn block" type="submit" id="pickupBtn">Meri Ticket Dekhein</button>
+        <div id="pickupAlert" class="alert"></div>
+      </form>
+      <div id="result"></div>
+    </section>
+
+    <p style="text-align:center; font-size:.82rem; color:var(--muted); margin-top:16px;">
+      Ticket counter par payment ke baad admin banata hai. Har ticket sirf ek baar entry ke liye valid hai.
+    </p>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/pickup.js"></script>
+</body>
+</html>

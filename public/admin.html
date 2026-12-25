@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4338ca">
+  <title>Admin Counter — Festival Entry Pass</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <!-- Login screen -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="card login-card">
+      <div class="login-logo">🎟️</div>
+      <h1>Admin Login</h1>
+      <p class="sub">Ticket counter — yahan se ticket banta hai</p>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginUser">Username</label>
+          <input id="loginUser" autocomplete="username" autocapitalize="none" required>
+        </div>
+        <div class="field">
+          <label for="loginPass">Password</label>
+          <input id="loginPass" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn block" type="submit" id="loginBtn">Login karein</button>
+        <div id="loginError" class="alert error"></div>
+      </form>
+      <div class="login-foot"><a href="/">← Home</a></div>
+    </div>
+  </div>
+
+  <!-- Admin app -->
+  <div id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🎟️</div>
+        <div>
+          <div class="brand-title">Admin Counter</div>
+          <div class="brand-sub" id="festNameTop">Festival Entry Pass</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button id="logoutBtn" class="btn ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="grid two">
+        <!-- Create ticket -->
+        <section class="card">
+          <h2><span class="emoji">🎫</span>Naya Ticket banayein</h2>
+          <p class="sub">User ka mobile number aur Male / Female / Children ki ginti daalein. Payment check hone ke baad hi ticket banayein.</p>
+          <form id="ticketForm">
+            <div class="field">
+              <label for="uMobile">Mobile number (10 digit)</label>
+              <input id="uMobile" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="9876543210" required>
+            </div>
+            <div class="field-row three">
+              <div class="field">
+                <label for="uMale">Male (purush)</label>
+                <input id="uMale" type="number" min="0" max="500" step="1" inputmode="numeric" value="1" required>
+              </div>
+              <div class="field">
+                <label for="uFemale">Female (mahila)</label>
+                <input id="uFemale" type="number" min="0" max="500" step="1" inputmode="numeric" value="0" required>
+              </div>
+              <div class="field">
+                <label for="uChildren">Children (bacche)</label>
+                <input id="uChildren" type="number" min="0" max="500" step="1" inputmode="numeric" value="0" required>
+              </div>
+            </div>
+            <div class="price-line">
+              <span id="priceBreak">1 log × ₹100</span>
+              <b id="priceShow">₹100</b>
+            </div>
+            <button class="btn green block" type="submit" id="createBtn">✅ Payment mil gaya → Ticket banao</button>
+            <div id="ticketAlert" class="alert"></div>
+          </form>
+          <div id="ticketSuccess" class="success-box hidden"></div>
+        </section>
+
+        <!-- Counter pickup QR -->
+        <section class="card">
+          <h2><span class="emoji">📱</span>Counter QR (Ticket pickup)</h2>
+          <p class="sub">Ise print karke counter par chipka dein. User scan karke apna mobile number daalega aur ticket PDF download karega.</p>
+          <div class="qr-box">
+            <img id="pickupQrImg" alt="Ticket pickup QR" width="200" height="200">
+            <div class="qr-url" id="pickupQrUrl"></div>
+            <div class="hint" id="qrHostHint" style="display:none;"></div>
+            <a class="btn outline small" href="/poster" target="_blank" rel="noopener">🖨️ Poster kholein / Print karein</a>
+          </div>
+          <div class="alert info show mt16">
+            Payment QR app me nahi hai — apna UPI QR counter par alag se chipkayein. Payment aane par hi yahan ticket banayein.
+          </div>
+        </section>
+      </div>
+
+      <!-- Festival settings -->
+      <section class="card mt16">
+        <h2><span class="emoji">⚙️</span>Festival Details</h2>
+        <p class="sub">Ye details ticket, pickup page aur counter poster par dikhti hain. Admin inhe kabhi bhi badal sakta hai.</p>
+        <form id="festForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="fName">Festival ka naam</label>
+              <input id="fName" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="fAddress">Address</label>
+              <input id="fAddress" maxlength="200" required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fPrice">Ticket price per person (₹)</label>
+              <input id="fPrice" type="number" min="0" step="1" required>
+            </div>
+          </div>
+          <p class="sub" style="margin-top:-6px;">Ticket ka total price = per person price × kul log (Male + Female + Children). Ticket par date/time ticket banate waqt ka current date/time apne aap aata hai.</p>
+          <button class="btn" type="submit" id="saveFestBtn">Details save karein</button>
+          <div id="festAlert" class="alert"></div>
+        </form>
+      </section>
+
+      <!-- Tickets list -->
+      <section class="card mt16">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+          <div>
+            <h2 style="margin-bottom:2px;"><span class="emoji">📋</span>Tickets list</h2>
+            <p class="sub" style="margin-bottom:0;">Ab tak bane saare tickets</p>
+          </div>
+          <button class="btn outline small" type="button" id="refreshBtn">🔄 Refresh</button>
+        </div>
+        <div class="stats mt16" id="statsRow">
+          <div class="stat"><b id="statTotal">0</b><span>Total tickets</span></div>
+          <div class="stat green"><b id="statUnused">0</b><span>Entry baaki</span></div>
+          <div class="stat orange"><b id="statUsed">0</b><span>Entry ho gayi</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket No</th>
+                <th>Mobile</th>
+                <th>Male</th>
+                <th>Female</th>
+                <th>Children</th>
+                <th>Total Price</th>
+                <th>Status</th>
+                <th>Banaya gaya</th>
+                <th>Entry hui</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsBody">
+              <tr><td colspan="9" class="empty">Abhi koi ticket nahi bana.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="listAlert" class="alert"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
