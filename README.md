@@ -118,6 +118,19 @@ Ticket banate waqt ke festival details (naam, address, rate) ticket par save ho 
 
 Abhi app `localhost` par chal rahi hai. User ke phone par counter QR se site kholne ke liye website ka **internet par HTTPS** par hona zaroori hai.
 
+### ✅ Live deployment (Render — free)
+
+- **URL:** https://festival-entry-pass.onrender.com
+  - Admin: https://festival-entry-pass.onrender.com/admin
+  - Guard: https://festival-entry-pass.onrender.com/guard
+  - Pickup: https://festival-entry-pass.onrender.com/pickup
+  - Poster: https://festival-entry-pass.onrender.com/poster
+- **GitHub repo:** https://github.com/adsramish-cell/festival-pass (public — Render free plan private repo ke liye GitHub connect maangta hai; is repo me koi password/secret nahi hai, sirf code hai)
+- **Render dashboard:** https://dashboard.render.com/web/srv-dcnkjb56e07s738a0rp0 (free plan, Singapore, `main` par push = auto deploy)
+- **Logins (env vars se):** Admin `admin` / `Admin@Titanic2027` · Guard `guard` / `Guard@Titanic2027`
+
+> Neeche wale Cloudflare Tunnel aur manual Render steps sirf reference ke liye hain.
+
 ### Turant free public HTTPS link (Cloudflare Tunnel — is computer se)
 
 Is computer par `cloudflared` installed hai. Server chalte hue ye command chalayein:
